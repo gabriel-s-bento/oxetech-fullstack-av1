@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DevFinder</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script defer src="requisicao.js"></script>
+  </head>
+
+  <body class="bg-black text-gray-300 min-h-screen">
+    <header class="border-b border-gray-700">
+      <div class="max-w-4xl mx-auto px-6 py-8">
+        <h1 class="text-4xl font-bold text-center">DevFinder</h1>
+
+        <p class="text-center text-gray-200 mt-2">
+          Busque desenvolvedores e visualize seus projetos.
+        </p>
+      </div>
+    </header>
+
+    <main class="max-w-4xl mx-auto p-6">
+      <section
+        aria-labelledby="busca-title"
+        class="bg-zinc-900 border border-gray-700 rounded-lg p-6"
+      >
+        <h2 id="busca-title" class="text-xl font-semibold mb-4">
+          Buscar Perfil
+        </h2>
+
+        <form id="search-form" class="flex flex-col md:flex-row gap-4">
+          <div class="flex-1">
+            <label for="username" class="block mb-2">
+              Nome de usuário do GitHub
+            </label>
+
+            <input
+              id="username"
+              name="username"
+              type="text"
+              placeholder="Ex: torvalds"
+              class="w-full bg-black border border-gray-600 rounded-md p-3 text-gray-300 focus:outline-none focus:border-gray-400"
+              aria-describedby="message"
+            />
+          </div>
+
+          <button
+            type="submit"
+            class="bg-gray-800 border border-gray-600 px-6 py-3 rounded-md hover:bg-gray-700 transition"
+          >
+            Buscar
+          </button>
+        </form>
+
+        <section
+          id="status-card"
+          class="hidden mt-6 border border-gray-700 bg-zinc-900 rounded-lg p-6"
+          aria-live="polite"
+        >
+          <h2 class="text-lg font-semibold text-gray-300">
+            Resultado da Busca:
+          </h2>
+
+          <div
+            id="message"
+            class="mt-4 text-sm"
+            role="alert"
+            aria-live="polite"
+          ></div>
+        </section>
+      </section>
+
+      <section
+        id="profile-section"
+        aria-labelledby="perfil-title"
+        class="hidden mt-8 bg-zinc-900 border border-gray-700 rounded-lg p-6"
+      >
+        <h2 id="perfil-title" class="text-xl font-semibold mb-6">
+          Perfil Encontrado
+        </h2>
+
+        <div class="flex flex-col md:flex-row items-center gap-6">
+          <img
+            id="avatar"
+            src=""
+            alt=""
+            class="w-32 h-32 rounded-full border border-gray-600"
+          />
+
+          <div>
+            <h3 id="name" class="text-2xl font-bold"></h3>
+            <p id="login" class="text-gray-500"></p>
+          </div>
+        </div>
+
+        <div class="mt-8">
+          <h3 class="text-lg font-semibold mb-4">Repositórios</h3>
+
+          <div id="repos" class="flex flex-wrap gap-3"></div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
